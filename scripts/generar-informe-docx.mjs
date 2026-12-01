@@ -1,11 +1,11 @@
 /**
  * =====================================================================
- * Cuidarte+ v1.2 · EP3 · Generador del informe en Word
+ * Cuidarte+ v1.3 · EFT · Generador del informe en Word
  *
- * Convierte `docs/06_Informe_EP3_Cuidarte+.md` en un .docx que cumple los
+ * Convierte `docs/06_Informe_EFT_Cuidarte+.md` en un .docx que cumple los
  * aspectos formales de la pauta:
  *
- *   - Titulos en Arial 12          - Interlineado 1,5
+ *   - Titulos en Arial 14          - Interlineado 1,5
  *   - Cuerpo en Arial 11           - Texto justificado
  *   - Portada con nombre completo de cada integrante, carrera, seccion,
  *     docente y fecha
@@ -16,8 +16,8 @@
  * texto garantiza que tarde o temprano digan cosas distintas.
  *
  * Uso:
- *   cd ev3/scripts && npm install && node generar-informe-docx.mjs
- * Salida: entrega/Informe_EP3_Cuidarte+.docx
+ *   cd scripts && npm install && node generar-informe-docx.mjs
+ * Salida: entrega/Informe_EFT_Cuidarte+.docx
  * =====================================================================
  */
 import fs from 'node:fs';
@@ -45,14 +45,14 @@ import {
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const BASE = path.resolve(AQUI, '..');
-const ORIGEN = path.join(BASE, 'docs', '06_Informe_EP3_Cuidarte+.md');
-const DESTINO = path.join(BASE, 'entrega', 'Informe_EP3_Cuidarte+.docx');
+const ORIGEN = path.join(BASE, 'docs', '06_Informe_EFT_Cuidarte+.md');
+const DESTINO = path.join(BASE, 'entrega', 'Informe_EFT_Cuidarte+.docx');
 
 // --- Datos de la portada ---------------------------------------------
 const PORTADA = {
   institucion: 'Duoc UC · Escuela de Informatica y Telecomunicaciones',
   asignatura: 'ISY1102 — Seguridad y Calidad en el Desarrollo de Software',
-  evaluacion: 'Evaluacion Parcial N.º 3',
+  evaluacion: 'Evaluacion Final Transversal',
   titulo: 'Optimizando el aseguramiento de la calidad\ny seguridad del software',
   subtitulo: 'Caso B: Cuidarte+ — sistema de examenes medicos',
   integrantes: ['Eder Valdivia', 'Marcelo Morales'],
@@ -60,12 +60,12 @@ const PORTADA = {
   carrera: 'Ingenieria en Informatica',
   seccion: 'Seccion 003V',
   docente: 'Mauricio Andres Velasquez Silva',
-  fecha: '23 de noviembre de 2026',
+  fecha: '1 de diciembre de 2026',
 };
 
 const ARIAL = 'Arial';
 const CUERPO = 22; // 11 pt, en medios puntos
-const TITULO = 24; // 12 pt
+const TITULO = 28; // 14 pt, segun la pauta del EFT
 const INTERLINEADO = { line: 360, lineRule: 'auto' }; // 1,5 lineas
 const NAVY = '13344F';
 const GRIS_CABECERA = 'E8EBEE';
@@ -537,5 +537,5 @@ const buffer = await Packer.toBuffer(documento);
 fs.writeFileSync(DESTINO, buffer);
 console.log('Informe generado con el formato de la pauta:');
 console.log(`  ${DESTINO}`);
-console.log(`  ${(buffer.length / 1024).toFixed(0)} kB · Arial 12 titulos / Arial 11 cuerpo ·`);
+console.log(`  ${(buffer.length / 1024).toFixed(0)} kB · Arial 14 titulos / Arial 11 cuerpo ·`);
 console.log('  interlineado 1,5 · texto justificado · portada completa');
