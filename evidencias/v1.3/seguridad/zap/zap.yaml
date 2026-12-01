@@ -88,14 +88,14 @@ jobs:
 - parameters:
     reportDescription: ''
     reportDir: /zap/wrk/
-    reportFile: zap-api-ANTES.html
+    reportFile: zap-api-DESPUES.html
     reportTitle: ZAP Scanning Report
     template: traditional-html
   type: report
 - parameters:
     reportDescription: ''
     reportDir: /zap/wrk/
-    reportFile: zap-api-ANTES.md
+    reportFile: zap-api-DESPUES.md
     reportTitle: ZAP Scanning Report
     template: traditional-md
   type: report

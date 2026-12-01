@@ -668,6 +668,7 @@ registrar('--- E. Funcionalidades nuevas de la v1.3 ----------------------------
 // --- E1. El lote es todo o nada ---------------------------------------
 const PDF_VALIDO = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a]);
 const EJECUTABLE = new Uint8Array([0x4d, 0x5a, 0x90, 0x00, 0x03, 0x00, 0x00, 0x00]);
+const PNG_VALIDO = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x49, 0x48, 0x44, 0x52]);
 
 let loteMixto = { estado: -1 };
 let documentosTras = { estado: -1, json: [] };
@@ -732,6 +733,66 @@ sonda(
   'HTTP 400 (no 500): el limite es una validacion, no una falla del servidor',
   `HTTP ${loteExcedido.estado}`,
   loteExcedido.estado === 400,
+);
+
+// --- E10. La carga que SI debe funcionar, funciona ---------------------
+/*
+ * INCIDENTE INC-EFT-05 · esta sonda nace de un defecto que las nueve
+ * anteriores no vieron, y conviene explicar por que.
+ *
+ * SEG-E1, E2 y E3 verifican que un lote invalido se RECHACE. Las tres
+ * aprobaron mientras la carga de documentos estaba completamente rota: el
+ * rechazo ocurre durante la validacion, antes de tocar el almacenamiento, de
+ * modo que un fallo de permisos en el storage las deja intactas.
+ *
+ * Una bateria compuesta solo de casos negativos puede dar 38 de 38 sobre un
+ * sistema que no guarda un solo archivo. El caso positivo no es un adorno de
+ * cobertura: es lo que distingue "rechaza lo que debe" de "rechaza todo".
+ */
+let cargaValida = { estado: -1 };
+let documentosTrasExito = { estado: -1, json: [] };
+if (examenXss?.id) {
+  const formulario = new FormData();
+  formulario.append('archivos', new Blob([PDF_VALIDO], { type: 'application/pdf' }), 'informe-ok.pdf');
+  formulario.append(
+    'archivos',
+    new Blob([PNG_VALIDO], { type: 'image/png' }),
+    'radiografia-ok.png',
+  );
+  cargaValida = await pedir(`${API}/examenes/${examenXss.id}/documentos`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${admin.token}` },
+    body: formulario,
+  });
+  documentosTrasExito = await pedir(
+    `${API}/examenes/${examenXss.id}/documentos`,
+    conToken(admin.token),
+  );
+}
+const almacenados = Array.isArray(documentosTrasExito.json) ? documentosTrasExito.json.length : -1;
+sonda(
+  'SEG-E10',
+  'Validacion de entradas',
+  'Un lote valido SI se almacena (caso positivo del almacenamiento real)',
+  'HTTP 201 y los 2 documentos presentes en el examen',
+  `HTTP ${cargaValida.estado}, documentos almacenados: ${almacenados}`,
+  cargaValida.estado === 201 && almacenados === 2,
+);
+
+// --- E11. La descarga devuelve el contenido guardado ------------------
+const idDescarga = Array.isArray(documentosTrasExito.json) ? documentosTrasExito.json[0]?.id : null;
+const descarga = idDescarga
+  ? await pedir(`${API}/documentos/${idDescarga}/descarga`, conToken(admin.token))
+  : { estado: -1, texto: '', cabeceras: new Headers() };
+sonda(
+  'SEG-E11',
+  'Control de acceso',
+  'El documento almacenado se recupera integro y como descarga, no como pagina',
+  'HTTP 200 con Content-Disposition attachment y el contenido del archivo',
+  `HTTP ${descarga.estado}, disposition "${descarga.cabeceras.get('content-disposition') ?? 'ausente'}"`,
+  descarga.estado === 200 &&
+    /attachment/i.test(descarga.cabeceras.get('content-disposition') ?? '') &&
+    descarga.texto.startsWith('%PDF'),
 );
 
 // --- E4. Las alertas solo las lee el administrador --------------------

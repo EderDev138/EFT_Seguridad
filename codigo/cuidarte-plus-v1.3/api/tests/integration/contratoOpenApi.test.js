@@ -189,4 +189,50 @@ describe('CP-EFT-18 · La documentacion no filtra datos', () => {
     expect(volcado).not.toContain(process.env.JWT_REFRESH_SECRET);
     expect(volcado).not.toMatch(/postgres(ql)?:\/\//);
   });
+
+  /**
+   * REGRESION DEL INCIDENTE INC-EFT-01.
+   *
+   * La primera version de esta especificacion publicaba la contrasena del
+   * ambiente QA como `example` del campo `password`. La sonda SEG-E9 lo
+   * detecto en la linea base, pero una sonda corre cuando alguien lanza la
+   * bateria; esta prueba corre en cada cambio.
+   *
+   * No se busca la cadena concreta, que seria una prueba inutil el dia que
+   * la clave de QA cambie: se verifica que NINGUN campo de contrasena
+   * publique un ejemplo, que es la regla de la que el incidente fue una
+   * violacion particular.
+   */
+  test('ningun campo de contrasena publica un valor de ejemplo', () => {
+    const ejemplosDeClave = [];
+
+    const recorrer = (nodo, ruta = '') => {
+      if (!nodo || typeof nodo !== 'object') {
+        return;
+      }
+      if (Array.isArray(nodo)) {
+        nodo.forEach((item, i) => recorrer(item, `${ruta}[${i}]`));
+        return;
+      }
+      const esCampoDeClave =
+        nodo.format === 'password' || /password|contrasena|clave|secret/i.test(ruta);
+      if (esCampoDeClave && Object.hasOwn(nodo, 'example')) {
+        ejemplosDeClave.push(`${ruta}: ${String(nodo.example)}`);
+      }
+      for (const [clave, valor] of Object.entries(nodo)) {
+        recorrer(valor, ruta ? `${ruta}.${clave}` : clave);
+      }
+    };
+
+    recorrer(construirOpenApi());
+    expect(ejemplosDeClave).toEqual([]);
+  });
+
+  test('la especificacion no publica la clave del ambiente QA', () => {
+    // Complementa a la anterior: cubre el caso de que la credencial se filtre
+    // por una via distinta de un campo `example`, por ejemplo dentro de una
+    // descripcion escrita a mano.
+    const volcado = JSON.stringify(construirOpenApi());
+    expect(volcado).not.toContain('Cuidarte2026!');
+  });
 });

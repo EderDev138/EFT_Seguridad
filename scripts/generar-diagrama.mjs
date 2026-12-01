@@ -68,7 +68,7 @@ const ETAPAS = [
     puertas: [
       { texto: 'ESLint + plugin security (SAST)', norma: 'owasp' },
       { texto: 'ESLint jsx-a11y (accesibilidad)', norma: 'acceso' },
-      { texto: 'Jest 174 pruebas + cobertura', norma: 'iso' },
+      { texto: 'Jest 176 pruebas + cobertura', norma: 'iso' },
       { texto: 'Cucumber 6 escenarios BDD', norma: 'iso' },
     ],
   },
@@ -91,7 +91,7 @@ const ETAPAS = [
     subtitulo: 'lo que se despliega',
     controles: [
       { texto: 'Build multi-stage sin codigo fuente', norma: 'owasp' },
-      { texto: 'Usuario no privilegiado (uid 100)', norma: 'ciber' },
+      { texto: 'Usuario no privilegiado con uid fijo (10001)', norma: 'ciber' },
       { texto: 'no-new-privileges en compose', norma: 'ciber' },
     ],
     puertas: [
@@ -113,10 +113,10 @@ const ETAPAS = [
       { texto: 'Contrato /docs deshabilitado por omision', norma: 'owasp' },
     ],
     puertas: [
-      { texto: 'Sondas de seguridad: 38 casos', norma: 'ciber' },
+      { texto: 'Sondas de seguridad: 40 casos', norma: 'ciber' },
       { texto: 'OWASP ZAP baseline (SPA y API)', norma: 'owasp' },
       { texto: 'Newman: 26 peticiones, 58 asserts', norma: 'iso' },
-      { texto: 'Playwright: 7 casos de interfaz', norma: 'iso' },
+      { texto: 'Playwright: 9 casos de interfaz', norma: 'iso' },
       { texto: 'Lighthouse: accesibilidad 100 %', norma: 'acceso' },
       { texto: 'k6: 200 usuarios concurrentes', norma: 'iso' },
     ],
@@ -250,7 +250,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${
     Cada control del producto tiene una puerta automatizada que lo verifica, y cada puerta responde a un criterio normativo o legal.
   </text>
   <text x="${MARGEN_X}" y="92" class="bajada">
-    El color de la barra izquierda indica el criterio que el control preserva. ISY1102 · Evaluacion Parcial N.º 3 · Caso B: Cuidarte+
+    El color de la barra izquierda indica el criterio que el control preserva. ISY1102 · Evaluacion Final Transversal · Caso B: Cuidarte+
   </text>
 
   ${columnas}

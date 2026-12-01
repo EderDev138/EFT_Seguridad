@@ -94,7 +94,32 @@ const ESPECIFICACION_BASE = {
         required: ['nombreUsuario', 'password'],
         properties: {
           nombreUsuario: { type: 'string', example: 'medico1' },
-          password: { type: 'string', format: 'password', example: 'Cuidarte2026!' },
+          /*
+           * CORRECCION DEL EFT · incidente INC-EFT-01
+           *
+           * Esta propiedad llevaba `example: 'Cuidarte2026!'`, que es la
+           * contrasena real de todas las cuentas del ambiente QA. El efecto
+           * no era un ejemplo didactico sino una credencial valida publicada
+           * en una pagina abierta: cualquiera que abriera /docs obtenia un
+           * usuario y una clave con los que entrar, y Swagger UI incluso
+           * ofrece el boton para ejecutar la peticion.
+           *
+           * La detecto la sonda SEG-E9, escrita para esta misma
+           * funcionalidad antes de ejecutarla.
+           *
+           * Ahora no hay ejemplo. La politica se describe en texto, que es
+           * lo que el integrador necesita saber; la credencial concreta se
+           * entrega por el canal donde se entregan las credenciales.
+           */
+          password: {
+            type: 'string',
+            format: 'password',
+            minLength: 12,
+            description:
+              'Minimo 12 caracteres, con mayuscula, minuscula, numero y simbolo. ' +
+              'No se publica ningun valor de ejemplo: un ejemplo de contrasena ' +
+              'que funciona es una credencial, no un ejemplo.',
+          },
         },
       },
       Sesion: {

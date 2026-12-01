@@ -1,0 +1,50 @@
+=====================================================================
+Cuidarte+ v1.3 · EFT · Pruebas funcionales de interfaz (Playwright)
+=====================================================================
+Fecha de ejecucion : 2026-12-01T20:31:49.967Z
+Ejecutor           : Eder Valdivia
+SPA bajo prueba    : http://localhost:5173
+Node               : v24.16.0
+=====================================================================
+
+Navegador          : Google Chrome del sistema
+[ OK ] UI-01  Inicio de sesion del administrador
+        cabecera: admin1 · Administrador Cerrar sesion
+[ OK ] UI-02  Listado de pacientes y filtro de busqueda
+        8 fichas en el listado, 1 tras filtrar por "Perez"
+[ OK ] UI-03  Flujo escalonado paciente -> examenes (NFR-USAB-4)
+        seccion: Examenes de Ana Maria Perez Soto
+[ OK ] UI-04  Registro de un examen nuevo desde la interfaz
+        examen "Hemograma de control EFT 20:31:50" visible en la ficha
+[ OK ] UI-08  Carga de dos documentos de formatos distintos en una sola operacion
+        selector multiple: si · documentos confirmados: 2
+[ OK ] UI-05  El registro de auditoria contiene la accion ejecutada
+        la tabla de auditoria incluye la creacion del examen
+[ OK ] UI-09  El panel de alertas de seguridad se muestra al administrador con su recuento
+        Alertas de seguridad Intentos que el sistema rechazo: credenciales invalidas, accesos fuera de rol, cuentas bloqueadas y documentos descartados. No so
+[ OK ] UI-07  Cierre de sesion devuelve a la pantalla de acceso
+        formulario de acceso visible tras cerrar sesion
+[ OK ] UI-06  El rol PACIENTE no ve el menu de auditoria y solo su propia ficha
+        menu de auditoria: ausente · fichas visibles: 1
+
+=====================================================================
+RESUMEN DE LA EJECUCION AUTOMATIZADA DE INTERFAZ
+=====================================================================
+ID         REQUISITO    RESULTADO  CASO
+---------  -----------  ---------  --------------------------------
+UI-01      RF-1.1       APRUEBA    Inicio de sesion del administrador
+UI-02      RF-2.2       APRUEBA    Listado de pacientes y filtro de busqueda
+UI-03      RF-4.1       APRUEBA    Flujo escalonado paciente -> examenes (NFR-USAB-4)
+UI-04      RF-3.1       APRUEBA    Registro de un examen nuevo desde la interfaz
+UI-08      RF-3.4       APRUEBA    Carga de dos documentos de formatos distintos en una sola operacion
+UI-05      RF-5         APRUEBA    El registro de auditoria contiene la accion ejecutada
+UI-09      RF-5.3       APRUEBA    El panel de alertas de seguridad se muestra al administrador con su recuento
+UI-07      RF-1.2       APRUEBA    Cierre de sesion devuelve a la pantalla de acceso
+UI-06      NFR-SEG-4    APRUEBA    El rol PACIENTE no ve el menu de auditoria y solo su propia ficha
+---------  -----------  ---------  --------------------------------
+Total: 9 casos · aprueban 9 · fallan 0
+Duracion de la ejecucion automatizada: 5.6 s
+Equivalente manual estimado: 9 casos x 90 s de operacion humana = 13.5 min
+Reduccion de tiempo: 99.3 %
+Errores de consola del navegador: 0
+=====================================================================

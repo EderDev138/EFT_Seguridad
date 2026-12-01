@@ -28,6 +28,23 @@ RUN npm run build
 # parches del sistema operativo.
 FROM nginx:1.31-alpine AS runtime
 
+# ---------------------------------------------------------------------
+# CORRECCION DEL EFT · incidente INC-EFT-02
+#
+# El escaneo de la linea base reporto 8 vulnerabilidades ALTAS en esta
+# imagen: libcrypto3 y libssl3 (CVE-2026-124709, denegacion de servicio en
+# QUIC) y libxml2 (CVE-2026-11979, ejecucion de codigo arbitrario en
+# xmlcatalog). Las tres tienen parche publicado en el repositorio de Alpine
+# y ninguna lo tiene aun en la etiqueta `nginx:1.31-alpine`.
+#
+# La de libxml2 es la que obliga a actuar en esta iteracion y no en la
+# proxima: no es una denegacion de servicio, es ejecucion de codigo, y la
+# imagen que la contiene es la que atiende a todos los usuarios finales.
+#
+# El costo en reproducibilidad es el mismo que se explica en api/Dockerfile.
+# ---------------------------------------------------------------------
+RUN apk --no-cache upgrade
+
 # Configuracion propia: enrutado de SPA, proxy al backend y cabeceras de
 # seguridad tambien en los archivos estaticos (NFR-SEG-10).
 COPY cabeceras-seguridad.conf /etc/nginx/cabeceras-seguridad.conf
