@@ -110,7 +110,26 @@ try {
     },
   );
 } finally {
-  await chrome.kill();
+  /*
+   * El cierre del navegador NO puede tumbar la auditoria.
+   *
+   * `chrome.kill()` elimina ademas el perfil temporal que creo para la
+   * ejecucion. En Windows, Chrome puede tardar un instante en soltar los
+   * manejadores de esos archivos, y el borrado falla con EPERM. Sin esta
+   * proteccion, la medicion se perdia entera: Lighthouse habia terminado de
+   * auditar, los puntajes estaban calculados, y el proceso moria al limpiar.
+   *
+   * Lo unico que queda es un directorio temporal que el sistema purga por su
+   * cuenta. Cambiar una medicion valida por un directorio huerfano es un mal
+   * negocio en cualquier direccion que se mire.
+   */
+  try {
+    await chrome.kill();
+  } catch (error) {
+    registrar(`Aviso: el perfil temporal del navegador no pudo eliminarse (${error.code ?? 'desconocido'}).`);
+    registrar('La auditoria no se ve afectada; el sistema purga ese directorio.');
+    registrar();
+  }
 }
 
 const lhr = resultado.lhr;

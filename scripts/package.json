@@ -1,6 +1,6 @@
 {
-  "name": "cuidarte-plus-entrega-ep3",
-  "version": "1.0.0",
+  "name": "cuidarte-plus-entrega-eft",
+  "version": "1.3.0",
   "private": true,
   "description": "Generacion de los entregables del EFT: diagrama de controles, informe en Word y presentacion de la defensa",
   "type": "module",

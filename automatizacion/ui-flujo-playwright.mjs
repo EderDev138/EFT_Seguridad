@@ -15,6 +15,8 @@
  *   UI-05  RF-5    El registro de auditoria refleja la accion anterior
  *   UI-06  NFR-SEG-4  El menu de auditoria no se ofrece al rol PACIENTE
  *   UI-07  RF-1.2  Cierre de sesion
+ *   UI-08  RF-3.4  Carga multiple de documentos (v1.3)
+ *   UI-09  RF-5.3  Panel de alertas de seguridad (v1.3)
  *
  * Uso:
  *   npm install
@@ -25,7 +27,7 @@
  *         ../evidencias/v1.3/capturas/ui_*.png
  * =====================================================================
  */
-import { chromium } from 'playwright';
+import { abrirNavegador } from './navegador.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -66,7 +68,8 @@ registrar(`Node               : ${process.version}`);
 registrar('=====================================================================');
 registrar();
 
-const navegador = await chromium.launch({ headless: true });
+const { navegador, motor } = await abrirNavegador({ headless: true });
+registrar(`Navegador          : ${motor}`);
 const contexto = await navegador.newContext({ viewport: { width: 1366, height: 900 } });
 const pagina = await contexto.newPage();
 
@@ -125,6 +128,47 @@ try {
   await pagina.screenshot({ path: path.join(CAPTURAS, `ui_04_examen-creado${SUFIJO}.png`), fullPage: true });
   caso('UI-04', 'RF-3.1', 'Registro de un examen nuevo desde la interfaz', true, `examen "${tipoExamen}" visible en la ficha`);
 
+  // --- UI-08 Carga multiple de documentos (v1.3, ERS 2.2) ------------
+  // Se construyen los archivos en memoria y se entregan con setInputFiles:
+  // no se depende de ningun archivo del repositorio, de modo que la prueba
+  // es reproducible en cualquier equipo.
+  const entradaArchivos = pagina.locator('input[type="file"]').first();
+  const hayCarga = (await entradaArchivos.count()) > 0;
+  let totalDocumentos = 0;
+  let admiteVarios = false;
+  if (hayCarga) {
+    admiteVarios = (await entradaArchivos.getAttribute('multiple')) !== null;
+    await entradaArchivos.setInputFiles([
+      {
+        name: 'informe-automatizado.pdf',
+        mimeType: 'application/pdf',
+        buffer: Buffer.from('%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n', 'utf8'),
+      },
+      {
+        name: 'radiografia-automatizada.png',
+        mimeType: 'image/png',
+        buffer: Buffer.concat([
+          Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+          Buffer.from('IHDR-automatizado', 'utf8'),
+        ]),
+      },
+    ]);
+    await pagina.waitForTimeout(1500);
+    const avisoCarga = await pagina.locator('body').innerText();
+    totalDocumentos = /2 documentos adjuntados/i.test(avisoCarga) ? 2 : 0;
+    await pagina.screenshot({
+      path: path.join(CAPTURAS, `ui_08_carga-multiple${SUFIJO}.png`),
+      fullPage: true,
+    });
+  }
+  caso(
+    'UI-08',
+    'RF-3.4',
+    'Carga de dos documentos de formatos distintos en una sola operacion',
+    hayCarga && admiteVarios && totalDocumentos === 2,
+    `selector multiple: ${admiteVarios ? 'si' : 'no'} · documentos confirmados: ${totalDocumentos}`,
+  );
+
   // --- UI-05 Auditoria refleja la accion -----------------------------
   await pagina.getByRole('button', { name: 'Auditoria', exact: true }).first().click();
   await pagina.waitForSelector('#titulo-auditoria', { timeout: 20000 });
@@ -133,6 +177,30 @@ try {
   const registraCreacion = /CREAR|CREACION|EXAMEN/i.test(textoAuditoria);
   await pagina.screenshot({ path: path.join(CAPTURAS, `ui_05_auditoria${SUFIJO}.png`), fullPage: true });
   caso('UI-05', 'RF-5', 'El registro de auditoria contiene la accion ejecutada', registraCreacion, registraCreacion ? 'la tabla de auditoria incluye la creacion del examen' : 'no se encontro el registro de la creacion');
+
+  // --- UI-09 Panel de alertas de seguridad (v1.3, RF-5.3) ------------
+  // Las sondas y los casos de API ya verificaron que la alerta se REGISTRA.
+  // Lo que solo puede verificarse aqui es que el administrador la VE sin
+  // tener que buscarla: un panel de seguridad al que hay que navegar es un
+  // panel que no se mira.
+  const panelAlertas = pagina.locator('#titulo-alertas');
+  const hayPanel = (await panelAlertas.count()) > 0;
+  let resumenAlertas = '';
+  if (hayPanel) {
+    resumenAlertas = (await panelAlertas.locator('..').innerText()).replace(/\s+/g, ' ').trim();
+    await pagina.screenshot({
+      path: path.join(CAPTURAS, `ui_09_alertas-seguridad${SUFIJO}.png`),
+      fullPage: true,
+    });
+  }
+  const panelAntesDelRegistro = hayPanel && /severidad ALTA/i.test(resumenAlertas);
+  caso(
+    'UI-09',
+    'RF-5.3',
+    'El panel de alertas de seguridad se muestra al administrador con su recuento',
+    panelAntesDelRegistro,
+    hayPanel ? resumenAlertas.slice(0, 150) : 'el panel de alertas no esta presente',
+  );
 
   // --- UI-07 Cierre de sesion ---------------------------------------
   await pagina.getByRole('button', { name: /cerrar sesion/i }).first().click();

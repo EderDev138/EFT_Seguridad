@@ -1,0 +1,101 @@
+env:
+  contexts:
+  - excludePaths: []
+    name: baseline
+    urls:
+    - http://host.docker.internal:3000/api/v1/salud
+    - http://host.docker.internal:3000/
+  parameters:
+    failOnError: true
+    progressToStdout: false
+jobs:
+- parameters:
+    enableTags: false
+    maxAlertsPerRule: 10
+  type: passiveScan-config
+- parameters:
+    maxDuration: 1
+    url: http://host.docker.internal:3000/
+  type: spider
+- parameters:
+    maxDuration: 0
+  type: passiveScan-wait
+- parameters:
+    format: Long
+    summaryFile: /home/zap/zap_out.json
+  rules:
+  - action: FAIL
+    customMessage: ''
+    id: 10015
+  - action: FAIL
+    customMessage: ''
+    id: 10020
+  - action: FAIL
+    customMessage: ''
+    id: 10021
+  - action: FAIL
+    customMessage: ''
+    id: 10035
+  - action: FAIL
+    customMessage: ''
+    id: 10038
+  - action: FAIL
+    customMessage: ''
+    id: 10063
+  - action: FAIL
+    customMessage: ''
+    id: 10098
+  - action: FAIL
+    customMessage: ''
+    id: 10036
+  - action: FAIL
+    customMessage: ''
+    id: 10037
+  - action: FAIL
+    customMessage: ''
+    id: 10027
+  - action: FAIL
+    customMessage: ''
+    id: 40012
+  - action: FAIL
+    customMessage: ''
+    id: 40014
+  - action: FAIL
+    customMessage: ''
+    id: 40018
+  - action: FAIL
+    customMessage: ''
+    id: 40026
+  - action: FAIL
+    customMessage: ''
+    id: 10010
+  - action: FAIL
+    customMessage: ''
+    id: 10011
+  - action: FAIL
+    customMessage: ''
+    id: 10054
+  - action: WARN
+    customMessage: ''
+    id: 10202
+  - action: WARN
+    customMessage: ''
+    id: 10096
+  - action: WARN
+    customMessage: ''
+    id: 10109
+  type: outputSummary
+- parameters:
+    reportDescription: ''
+    reportDir: /zap/wrk/
+    reportFile: zap-api-ANTES.html
+    reportTitle: ZAP Scanning Report
+    template: traditional-html
+  type: report
+- parameters:
+    reportDescription: ''
+    reportDir: /zap/wrk/
+    reportFile: zap-api-ANTES.md
+    reportTitle: ZAP Scanning Report
+    template: traditional-md
+  type: report

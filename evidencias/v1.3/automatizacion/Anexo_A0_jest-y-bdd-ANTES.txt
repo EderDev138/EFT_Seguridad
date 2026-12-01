@@ -1,0 +1,58 @@
+=====================================================================
+Cuidarte+ v1.3 · EFT · Anexo A0 · Regresion automatizada interna
+Herramientas: Jest (unitarias e integracion) y Cucumber (BDD en Gherkin)
+Enfoque: comprobar que las correcciones de la EFT no rompen nada de
+         lo que la EP2 dejo verificado
+Fecha de ejecucion : 2026-12-01T20:14:30Z
+Ejecutor           : Eder Valdivia
+=====================================================================
+
+--- Jest con cobertura ----------------------------------------------
+ src/infrastructure/entrypoints/rest/middleware |   91.22 |    80.19 |   96.66 |   91.15 |                                                  
+  alertas.js                                    |   96.55 |    88.23 |   83.33 |   96.55 | 66                                               
+  autenticacion.js                              |    90.9 |    78.57 |     100 |    90.9 | 31,54                                            
+  errorHandler.js                               |   81.81 |    72.41 |     100 |   81.81 | 24,41-45,89,125-126                              
+  seguridad.js                                  |   93.33 |    58.33 |     100 |   93.33 | 116                                              
+  validacion.js                                 |     100 |      100 |     100 |     100 |                                                  
+ src/infrastructure/entrypoints/rest/routes     |    99.1 |      100 |    97.5 |   99.09 |                                                  
+  auth.routes.js                                |     100 |      100 |     100 |     100 |                                                  
+  comun.js                                      |     100 |      100 |     100 |     100 |                                                  
+  documentos.routes.js                          |    90.9 |      100 |   66.66 |    90.9 | 50                                               
+  examenes.routes.js                            |     100 |      100 |     100 |     100 |                                                  
+  index.js                                      |     100 |      100 |     100 |     100 |                                                  
+  pacientes.routes.js                           |     100 |      100 |     100 |     100 |                                                  
+  usuarios.routes.js                            |     100 |      100 |     100 |     100 |                                                  
+ src/infrastructure/entrypoints/rest/schema     |     100 |      100 |     100 |     100 |                                                  
+  esquemas.js                                   |     100 |      100 |     100 |     100 |                                                  
+ src/infrastructure/security                    |   94.11 |    83.72 |     100 |   94.11 |                                                  
+  password.js                                   |   96.15 |     90.9 |     100 |   96.15 | 18                                               
+  token.js                                      |      92 |    76.19 |     100 |      92 | 26,85                                            
+ src/infrastructure/storage                     |     100 |      100 |     100 |     100 |                                                  
+  StorageLocal.js                               |     100 |      100 |     100 |     100 |                                                  
+------------------------------------------------|---------|----------|---------|---------|--------------------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 89.94% ( 859/955 )
+Branches     : 77.24% ( 438/567 )
+Functions    : 87.2% ( 225/258 )
+Lines        : 89.76% ( 842/938 )
+================================================================================
+
+Test Suites: 9 passed, 9 total
+Tests:       174 passed, 174 total
+Snapshots:   0 total
+Time:        79.391 s
+Ran all test suites.
+
+--- Escenarios de comportamiento (Cucumber) -------------------------
+
+> cuidarte-api@1.3.0 test:bdd
+> cross-env NODE_ENV=test cucumber-js
+
+Cannot use 'progress-bar' formatter for output to 'stdout' as not a TTY. Switching to 'progress' formatter.
+..................................
+
+6 scenarios (6 passed)
+34 steps (34 passed)
+0m 6.551s (0m 6.528s executing your code)
+=====================================================================

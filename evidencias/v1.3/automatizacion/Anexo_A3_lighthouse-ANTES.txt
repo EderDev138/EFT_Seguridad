@@ -1,0 +1,45 @@
+=====================================================================
+Cuidarte+ v1.3 · EFT · Pruebas no funcionales automatizadas (Lighthouse)
+=====================================================================
+Fecha de ejecucion : 2026-12-01T20:17:50.346Z
+Ejecutor           : no declarado
+Pantalla auditada  : http://localhost:5173
+Node               : v24.16.0
+Categorias: rendimiento · accesibilidad · buenas practicas · SEO
+=====================================================================
+
+Aviso: el perfil temporal del navegador no pudo eliminarse (EPERM).
+La auditoria no se ve afectada; el sistema purga ese directorio.
+
+--- Puntajes por categoria ------------------------------------------
+CATEGORIA            PUNTAJE  UMBRAL   RESULTADO
+-------------------  -------  -------  ---------
+Rendimiento            100%     80%    CUMPLE
+Accesibilidad          100%     90%    CUMPLE
+Buenas practicas       100%     90%    CUMPLE
+SEO                     91%      —    informativo
+
+--- Metricas de rendimiento percibido -------------------------------
+First Contentful Paint                          0.4 s
+Largest Contentful Paint                        0.4 s
+Speed Index                                     0.4 s
+Total Blocking Time                              0 ms
+Cumulative Layout Shift                             0
+Time to Interactive                             0.4 s
+
+--- Accesibilidad (Ley 20.422 · WCAG 2.1 AA) -------------------------
+Comprobaciones aplicables : 17
+Aprobadas                 : 17
+Con hallazgos             : 0
+Sin hallazgos: todas las comprobaciones automatizables se aprueban.
+
+--- Buenas practicas con hallazgos -----------------------------------
+Sin hallazgos.
+
+=====================================================================
+Resultado: todos los umbrales se cumplen
+Duracion de la auditoria automatizada: 7.5 s
+Equivalente manual: una revision de accesibilidad punto por punto
+sobre 17 criterios toma del orden de 2 a 3 horas de trabajo.
+Informe navegable: C:\Users\eder_\OneDrive\Desktop\SeguridadSoftware\EFT\EFT_Seguridad\evidencias\v1.3\automatizacion\lighthouse-spa.html
+=====================================================================

@@ -1,0 +1,471 @@
+=====================================================================
+Cuidarte+ v1.3 · EFT · Anexo S3 · Escaneo de imagenes de contenedor
+Herramienta: Trivy (analisis de composicion sobre el artefacto desplegable)
+Enfoque    : vulnerabilidades del sistema base y de los paquetes de la imagen
+Fecha de ejecucion : 2026-12-01T19:40:14Z
+Ejecutor           : Eder Valdivia
+=====================================================================
+
+--- Imagen: cuidarte-plus-v13-api:latest ------------------------------------
+2026-12-01T19:40:15Z	INFO	[vulndb] Need to update DB
+2026-12-01T19:40:15Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-01T19:40:15Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-01T19:40:37Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-01T19:40:37Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-01T19:40:41Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-01T19:40:41Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=20
+2026-12-01T19:40:41Z	INFO	Number of language-specific files	num=1
+2026-12-01T19:40:41Z	INFO	[node-pkg] Detecting vulnerabilities...
+2026-12-01T19:40:41Z	WARN	Unable to get vulnerability details (CVE may be rejected)	err.message="failed to get vulnerability" err.err="failed to get vulnerability: no vulnerability details" err.time=2026-12-01T19:40:41.801569942Z err.trace="01M8SHZ9E952KVVCK08CE9J675" err.context.vuln_id="CVE-2026-140044" err.stacktrace="Oops: no vulnerability details\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:29 Config.GetVulnerability.func1()\n  --- at /home/runner/go/pkg/mod/go.etcd.io/bbolt@v1.5.0/db.go:953 DB.View()\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:25 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\nThrown: failed to get vulnerability\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:37 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:450 run()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:409 Run()"
+2026-12-01T19:40:41Z	WARN	Unable to get vulnerability details (CVE may be rejected)	err.message="failed to get vulnerability" err.err="failed to get vulnerability: no vulnerability details" err.time=2026-12-01T19:40:41.801815422Z err.trace="01M8SHZ9E952KVVCK08JD568Q2" err.context.vuln_id="CVE-2026-140044" err.stacktrace="Oops: no vulnerability details\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:29 Config.GetVulnerability.func1()\n  --- at /home/runner/go/pkg/mod/go.etcd.io/bbolt@v1.5.0/db.go:953 DB.View()\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:25 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\nThrown: failed to get vulnerability\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:37 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:450 run()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:409 Run()"
+2026-12-01T19:40:41Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-01T19:40:41Z	WARN	Unable to get vulnerability details (CVE may be rejected)	err.message="failed to get vulnerability" err.err="failed to get vulnerability: no vulnerability details" err.time=2026-12-01T19:40:41.802329216Z err.trace="01M8SHZ9EAHGS65DPWZXDG9RZE" err.context.vuln_id="CVE-2026-140044" err.stacktrace="Oops: no vulnerability details\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:29 Config.GetVulnerability.func1()\n  --- at /home/runner/go/pkg/mod/go.etcd.io/bbolt@v1.5.0/db.go:953 DB.View()\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:25 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\nThrown: failed to get vulnerability\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:37 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:450 run()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:409 Run()"
+
+Report Summary
+
+┌───────────────────────────────────────────────────────────────┬──────────┬─────────────────┐
+│                            Target                             │   Type   │ Vulnerabilities │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ cuidarte-plus-v13-api:latest (alpine 3.24.4)                  │  alpine  │       15        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/@pinojs/redact/package.json                  │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/@scarf/scarf/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/accepts/package.json                         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/append-field/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/atomic-sleep/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/bcryptjs/package.json                        │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/body-parser/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/buffer-equal-constant-time/package.json      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/busboy/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/bytes/package.json                           │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/call-bind-apply-helpers/package.json         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/call-bound/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/content-disposition/package.json             │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/content-type/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/cookie-signature/package.json                │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/cookie/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/cors/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/debug/package.json                           │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/depd/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/dunder-proto/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/ecdsa-sig-formatter/package.json             │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/ee-first/package.json                        │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/encodeurl/package.json                       │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/es-define-property/package.json              │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/es-errors/package.json                       │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/es-object-atoms/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/escape-html/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/etag/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/express-rate-limit/package.json              │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/express/package.json                         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/finalhandler/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/forwarded/package.json                       │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/fresh/package.json                           │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/function-bind/package.json                   │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/get-caller-file/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/get-intrinsic/package.json                   │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/get-proto/package.json                       │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/gopd/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/has-symbols/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/hasown/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/helmet/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/http-errors/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/iconv-lite/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/inherits/package.json                        │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/ip-address/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/ipaddr.js/package.json                       │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/is-promise/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/jsonwebtoken/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/jwa/package.json                             │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/jws/package.json                             │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/lodash.includes/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/lodash.isboolean/package.json                │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/lodash.isinteger/package.json                │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/lodash.isnumber/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/lodash.isplainobject/package.json            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/lodash.isstring/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/lodash.once/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/math-intrinsics/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/media-typer/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/merge-descriptors/package.json               │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/mime-db/package.json                         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/mime-types/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/ms/package.json                              │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/multer/node_modules/media-typer/package.json │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/multer/node_modules/mime-db/package.json     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/multer/node_modules/mime-types/package.json  │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/multer/node_modules/type-is/package.json     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/multer/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/negotiator/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/object-assign/package.json                   │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/object-inspect/package.json                  │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/on-exit-leak-free/package.json               │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/on-finished/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/once/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/parseurl/package.json                        │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/path-to-regexp/package.json                  │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pg-cloudflare/package.json                   │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pg-connection-string/package.json            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pg-int8/package.json                         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pg-pool/package.json                         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pg-protocol/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pg-types/package.json                        │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pg/package.json                              │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pgpass/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pino-abstract-transport/package.json         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pino-http/package.json                       │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pino-std-serializers/package.json            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pino/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/pino/test/fixtures/transport/package.json    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/postgres-array/package.json                  │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/postgres-bytea/package.json                  │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/postgres-date/package.json                   │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/postgres-interval/package.json               │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/process-warning/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/proxy-addr/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/qs/package.json                              │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/quick-format-unescaped/package.json          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/range-parser/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/raw-body/package.json                        │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/real-require/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/router/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/safe-buffer/package.json                     │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/safe-stable-stringify/package.json           │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/safer-buffer/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/semver/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/send/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/serve-static/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/setprototypeof/package.json                  │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/side-channel-list/package.json               │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/side-channel-map/package.json                │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/side-channel-weakmap/package.json            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/side-channel/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/sonic-boom/package.json                      │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/split2/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/statuses/package.json                        │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/streamsearch/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/swagger-ui-dist/package.json                 │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/swagger-ui-express/package.json              │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/thread-stream/package.json                   │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/toidentifier/package.json                    │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/type-is/package.json                         │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/unpipe/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/vary/package.json                            │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/wrappy/package.json                          │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/xtend/package.json                           │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/node_modules/zod/package.json                             │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ app/package.json                                              │ node-pkg │        0        │
+├───────────────────────────────────────────────────────────────┼──────────┼─────────────────┤
+│ usr/local/lib/node_modules/corepack/package.json              │ node-pkg │        0        │
+└───────────────────────────────────────────────────────────────┴──────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+cuidarte-plus-v13-api:latest (alpine 3.24.4)
+============================================
+Total: 15 (LOW: 6, MEDIUM: 7, HIGH: 2, CRITICAL: 0)
+
+┌────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────────┐
+│  Library   │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                            │
+├────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+│ libcrypto3 │ CVE-2026-124709 │ HIGH     │ fixed  │ 3.5.9-r0          │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC │
+│            │                 │          │        │                   │               │ stream handling...                                          │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                 │
+│            ├─────────────────┼──────────┤        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-107496 │ MEDIUM   │        │                   │ 3.5.9-r1      │ openssl: openssl: Denial of Service via crafted EC          │
+│            │                 │          │        │                   │               │ certificate in CMS encryption...                            │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107496                 │
+│            ├─────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-95691  │          │        │                   │               │ openssl: openssl: Denial of Service via overlapping QUIC    │
+│            │                 │          │        │                   │               │ CRYPTO frame processing                                     │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95691                  │
+│            ├─────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-95692  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via out-of-bounds read  │
+│            │                 │          │        │                   │               │ in AES-GCM-SIV                                              │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95692                  │
+│            ├─────────────────┼──────────┤        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-107493 │ LOW      │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via malformed PEM data  │
+│            │                 │          │        │                   │               │ in PEM_X509_INFO_read_bio_ex                                │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107493                 │
+│            ├─────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-88822  │          │        │                   │ 3.5.9-r1      │ openssl: openssl: Information disclosure via uninitialized  │
+│            │                 │          │        │                   │               │ memory in QUIC peer detection                               │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88822                  │
+│            ├─────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-88823  │          │        │                   │               │ openssl: OpenSSL: Message authentication bypass via         │
+│            │                 │          │        │                   │               │ zero-length AAD update                                      │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88823                  │
+├────────────┼─────────────────┼──────────┤        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│ libssl3    │ CVE-2026-124709 │ HIGH     │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC │
+│            │                 │          │        │                   │               │ stream handling...                                          │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                 │
+│            ├─────────────────┼──────────┤        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-107496 │ MEDIUM   │        │                   │ 3.5.9-r1      │ openssl: openssl: Denial of Service via crafted EC          │
+│            │                 │          │        │                   │               │ certificate in CMS encryption...                            │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107496                 │
+│            ├─────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-95691  │          │        │                   │               │ openssl: openssl: Denial of Service via overlapping QUIC    │
+│            │                 │          │        │                   │               │ CRYPTO frame processing                                     │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95691                  │
+│            ├─────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-95692  │          │        │                   │               │ openssl: OpenSSL: Denial of Service via out-of-bounds read  │
+│            │                 │          │        │                   │               │ in AES-GCM-SIV                                              │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-95692                  │
+│            ├─────────────────┼──────────┤        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-107493 │ LOW      │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via malformed PEM data  │
+│            │                 │          │        │                   │               │ in PEM_X509_INFO_read_bio_ex                                │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107493                 │
+│            ├─────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-88822  │          │        │                   │ 3.5.9-r1      │ openssl: openssl: Information disclosure via uninitialized  │
+│            │                 │          │        │                   │               │ memory in QUIC peer detection                               │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88822                  │
+│            ├─────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-88823  │          │        │                   │               │ openssl: OpenSSL: Message authentication bypass via         │
+│            │                 │          │        │                   │               │ zero-length AAD update                                      │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-88823                  │
+├────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+│ zlib       │ CVE-2026-4738   │ MEDIUM   │        │ 1.3.2-r1          │ 1.4-r0        │ Improper Restriction of Operations within the Bounds of a   │
+│            │                 │          │        │                   │               │ Memory Buffe ......                                         │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-4738                   │
+└────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────────┘
+
+--- Imagen: cuidarte-plus-v13-web:latest ------------------------------------
+2026-12-01T19:40:46Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-01T19:40:48Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-01T19:40:48Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=72
+2026-12-01T19:40:48Z	INFO	Number of language-specific files	num=0
+2026-12-01T19:40:48Z	WARN	Unable to get vulnerability details (CVE may be rejected)	err.message="failed to get vulnerability" err.err="failed to get vulnerability: no vulnerability details" err.time=2026-12-01T19:40:48.922109843Z err.trace="01M8SHZGCTP9XHAGKE7ZAHKHXH" err.context.vuln_id="CVE-2026-140044" err.stacktrace="Oops: no vulnerability details\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:29 Config.GetVulnerability.func1()\n  --- at /home/runner/go/pkg/mod/go.etcd.io/bbolt@v1.5.0/db.go:953 DB.View()\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:25 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\nThrown: failed to get vulnerability\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:37 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:450 run()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:409 Run()"
+2026-12-01T19:40:48Z	WARN	Unable to get vulnerability details (CVE may be rejected)	err.message="failed to get vulnerability" err.err="failed to get vulnerability: no vulnerability details" err.time=2026-12-01T19:40:48.922557548Z err.trace="01M8SHZGCTP9XHAGKE8250YK63" err.context.vuln_id="CVE-2026-140044" err.stacktrace="Oops: no vulnerability details\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:29 Config.GetVulnerability.func1()\n  --- at /home/runner/go/pkg/mod/go.etcd.io/bbolt@v1.5.0/db.go:953 DB.View()\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:25 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\nThrown: failed to get vulnerability\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:37 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:450 run()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:409 Run()"
+2026-12-01T19:40:48Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2026-12-01T19:40:48Z	WARN	Unable to get vulnerability details (CVE may be rejected)	err.message="failed to get vulnerability" err.err="failed to get vulnerability: no vulnerability details" err.time=2026-12-01T19:40:48.924986389Z err.trace="01M8SHZGCX6ZHB63JGNZS4TMRW" err.context.vuln_id="CVE-2026-140044" err.stacktrace="Oops: no vulnerability details\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:29 Config.GetVulnerability.func1()\n  --- at /home/runner/go/pkg/mod/go.etcd.io/bbolt@v1.5.0/db.go:953 DB.View()\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:25 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\nThrown: failed to get vulnerability\n  --- at /home/runner/go/pkg/mod/github.com/aquasecurity/trivy-db@v0.0.0-20261106085459-47cac51ea952/pkg/db/vulnerability.go:37 Config.GetVulnerability()\n  --- at /home/runner/work/trivy/trivy/pkg/vulnerability/vulnerability.go:78 Client.FillInfo()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:180 Service.ScanTarget()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/local/service.go:129 Service.Scan()\n  --- at /home/runner/work/trivy/trivy/pkg/scan/service.go:63 Service.ScanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:710 runner.scan()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:302 runner.scanArtifact()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:219 runner.ScanImage()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:450 run()\n  --- at /home/runner/work/trivy/trivy/pkg/commands/artifact/run.go:409 Run()"
+
+Report Summary
+
+┌──────────────────────────────────────────────┬────────┬─────────────────┐
+│                    Target                    │  Type  │ Vulnerabilities │
+├──────────────────────────────────────────────┼────────┼─────────────────┤
+│ cuidarte-plus-v13-web:latest (alpine 3.24.4) │ alpine │       20        │
+└──────────────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+cuidarte-plus-v13-web:latest (alpine 3.24.4)
+============================================
+Total: 20 (LOW: 5, MEDIUM: 7, HIGH: 8, CRITICAL: 0)
+
+┌────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│  Library   │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libcrypto3 │ CVE-2026-124709 │ HIGH     │ fixed  │ 3.5.9-r1          │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│            │                 │          │        │                   │               │ stream handling...                                           │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+│            ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-107493 │ LOW      │        │                   │               │ openssl: openssl: Denial of Service via malformed PEM data   │
+│            │                 │          │        │                   │               │ in PEM_X509_INFO_read_bio_ex                                 │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107493                  │
+├────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libexpat   │ CVE-2026-124317 │ MEDIUM   │        │ 2.10.0-r0         │ 2.11.0-r0     │ libexpat through 2.10.0 contains an out-of-bounds read       │
+│            │                 │          │        │                   │               │ vulnerability i ...                                          │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124317                  │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-128241 │          │        │                   │               │ The xmlwf tool in libexpat through 2.10.0 contains a symlink │
+│            │                 │          │        │                   │               │ following ......                                             │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-128241                  │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-134703 │          │        │                   │               │ libexpat through 2.10.0 contains an improper Unicode         │
+│            │                 │          │        │                   │               │ handling vulnerab ...                                        │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-134703                  │
+├────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl3    │ CVE-2026-124709 │ HIGH     │        │ 3.5.9-r1          │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│            │                 │          │        │                   │               │ stream handling...                                           │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+│            ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-107493 │ LOW      │        │                   │               │ openssl: openssl: Denial of Service via malformed PEM data   │
+│            │                 │          │        │                   │               │ in PEM_X509_INFO_read_bio_ex                                 │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107493                  │
+├────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libxml2    │ CVE-2026-11979  │ HIGH     │        │ 2.13.9-r3         │ 2.13.9-r5     │ libxml2: libxml2: Arbitrary code execution in xmlcatalog     │
+│            │                 │          │        │                   │               │ utility via buffer overflow                                  │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-11979                   │
+│            ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86138  │          │        │                   │ 2.13.9-r4     │ libxml2: libxml2: Arbitrary code execution via heap-based    │
+│            │                 │          │        │                   │               │ buffer overflow                                              │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86138                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86139  │          │        │                   │               │ libxml2: libxml2: Integer overflow in xmlURIEscapeStr may    │
+│            │                 │          │        │                   │               │ lead to arbitrary code execution...                          │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86139                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86140  │          │        │                   │               │ libxml2: libxml2: Arbitrary code execution via stack-based   │
+│            │                 │          │        │                   │               │ buffer overflow in xmlSnprintfElements                       │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86140                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86142  │          │        │                   │               │ libxml2: libxml2: Heap-based buffer overflow in xmlXPtrEval  │
+│            │                 │          │        │                   │               │ due to xpointer length saturation...                         │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86142                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86143  │          │        │                   │               │ libxml2: libxml2: Data integrity issues due to integer       │
+│            │                 │          │        │                   │               │ overflow in write callbacks...                               │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86143                   │
+│            ├─────────────────┼──────────┤        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-0990   │ MEDIUM   │        │                   │               │ libxml2: libxml2: Denial of Service via uncontrolled         │
+│            │                 │          │        │                   │               │ recursion in XML catalog processing...                       │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-0990                    │
+│            ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-1757   │          │        │                   │ 2.13.9-r5     │ libxml2: Memory Leak Leading to Local Denial of Service in   │
+│            │                 │          │        │                   │               │ xmllint Interactive...                                       │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-1757                    │
+│            ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86137  │          │        │                   │ 2.13.9-r4     │ libxml2: libxml2: Denial of Service via out-of-bounds read   │
+│            │                 │          │        │                   │               │ in xmlFAParsePosCharGroup                                    │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86137                   │
+│            ├─────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-0989   │ LOW      │        │                   │ 2.13.9-r5     │ libxml2: Unbounded RelaxNG Include Recursion Leading to      │
+│            │                 │          │        │                   │               │ Stack Overflow                                               │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-0989                    │
+│            ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-0992   │          │        │                   │ 2.13.9-r4     │ libxml2: libxml2: Denial of Service via crafted XML catalogs │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-0992                    │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86141  │          │        │                   │               │ libxml2: libxml2: Denial of Service due to NULL pointer      │
+│            │                 │          │        │                   │               │ dereference in xmlRegNewParserCtxt...                        │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86141                   │
+├────────────┼─────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ zlib       │ CVE-2026-4738   │ MEDIUM   │        │ 1.3.2-r1          │ 1.4-r0        │ Improper Restriction of Operations within the Bounds of a    │
+│            │                 │          │        │                   │               │ Memory Buffe ......                                          │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-4738                    │
+└────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
+
+--- Control: usuario con el que corre la API (no debe ser root) -----
+uid=100(cuidarte) gid=101(cuidarte) groups=101(cuidarte),101(cuidarte)
+=====================================================================

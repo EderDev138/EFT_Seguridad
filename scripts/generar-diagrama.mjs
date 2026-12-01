@@ -1,6 +1,6 @@
 /**
  * =====================================================================
- * Cuidarte+ v1.2 · EP3 · Generador del diagrama de controles
+ * Cuidarte+ v1.3 · EFT · Generador del diagrama de controles
  *
  * Produce la figura que el informe usa para el indicador IE3 (14 %):
  * la integracion de los controles de seguridad automatizados con el
@@ -11,7 +11,7 @@
  * de calidad, se edita aqui y se vuelve a generar.
  *
  * Uso:  node scripts/generar-diagrama.mjs
- * Salida: evidencias/v1.2/capturas/diagrama_controles.png (y .svg)
+ * Salida: evidencias/v1.3/capturas/diagrama_controles.png (y .svg)
  * =====================================================================
  */
 import fs from 'node:fs';
@@ -38,7 +38,7 @@ async function cargarChromium() {
 }
 
 const chromium = await cargarChromium();
-const SALIDA = path.resolve(AQUI, '..', 'evidencias', 'v1.2', 'capturas');
+const SALIDA = path.resolve(AQUI, '..', 'evidencias', 'v1.3', 'capturas');
 fs.mkdirSync(SALIDA, { recursive: true });
 
 // --- Criterios normativos y su color en la figura ---------------------
@@ -62,11 +62,13 @@ const ETAPAS = [
       { texto: 'Esquemas Zod estrictos', norma: 'owasp' },
       { texto: 'SQL parametrizado', norma: 'owasp' },
       { texto: 'Baja logica + auditoria', norma: 'datos' },
+      { texto: 'Lote de documentos: todo o nada', norma: 'datos' },
+      { texto: 'Severidad derivada, no declarada', norma: 'ciber' },
     ],
     puertas: [
       { texto: 'ESLint + plugin security (SAST)', norma: 'owasp' },
       { texto: 'ESLint jsx-a11y (accesibilidad)', norma: 'acceso' },
-      { texto: 'Jest 132 pruebas + cobertura', norma: 'iso' },
+      { texto: 'Jest 174 pruebas + cobertura', norma: 'iso' },
       { texto: 'Cucumber 6 escenarios BDD', norma: 'iso' },
     ],
   },
@@ -107,9 +109,11 @@ const ETAPAS = [
       { texto: 'Cache-Control: no-store', norma: 'datos' },
       { texto: 'CORS restringido por origen', norma: 'owasp' },
       { texto: 'Limitador por IP y por cuenta', norma: 'ciber' },
+      { texto: 'Alertas de seguridad en auditoria', norma: 'ciber' },
+      { texto: 'Contrato /docs deshabilitado por omision', norma: 'owasp' },
     ],
     puertas: [
-      { texto: 'Sondas de seguridad: 29 casos', norma: 'ciber' },
+      { texto: 'Sondas de seguridad: 38 casos', norma: 'ciber' },
       { texto: 'OWASP ZAP baseline (SPA y API)', norma: 'owasp' },
       { texto: 'Newman: 26 peticiones, 58 asserts', norma: 'iso' },
       { texto: 'Playwright: 7 casos de interfaz', norma: 'iso' },
@@ -125,6 +129,7 @@ const ETAPAS = [
       { texto: 'Trazabilidad caso -> requisito', norma: 'iso' },
       { texto: 'Evidencia con fecha y ejecutor', norma: 'iso' },
       { texto: 'Registro de auditoria consultable', norma: 'datos' },
+      { texto: 'Alertas ALTA revisadas antes de autorizar', norma: 'ciber' },
     ],
     puertas: [
       { texto: 'Si una puerta falla, no se despliega', norma: 'iso' },
@@ -239,7 +244,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${
   <rect width="${ANCHO}" height="${ALTO}" fill="#ffffff"/>
 
   <text x="${MARGEN_X}" y="44" class="titulo">
-    Integracion de controles de seguridad automatizados · Cuidarte+ v1.2
+    Integracion de controles de seguridad automatizados · Cuidarte+ v1.3
   </text>
   <text x="${MARGEN_X}" y="70" class="bajada">
     Cada control del producto tiene una puerta automatizada que lo verifica, y cada puerta responde a un criterio normativo o legal.
@@ -265,7 +270,19 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${
 fs.writeFileSync(path.join(SALIDA, 'diagrama_controles.svg'), svg, 'utf8');
 
 // --- Exportacion a PNG para insertarlo en el informe y las diapositivas
-const navegador = await chromium.launch({ headless: true });
+let navegador;
+try {
+  navegador = await chromium.launch({ headless: true });
+} catch {
+  // Mismo respaldo que la bateria de interfaz: si el Chromium administrado
+  // por Playwright no esta disponible, se usa el navegador del sistema. Para
+  // rasterizar un SVG propio da exactamente el mismo resultado.
+  try {
+    navegador = await chromium.launch({ headless: true, channel: 'chrome' });
+  } catch {
+    navegador = await chromium.launch({ headless: true, channel: 'msedge' });
+  }
+}
 const pagina = await navegador.newPage({
   viewport: { width: ANCHO, height: ALTO },
   deviceScaleFactor: 2,
